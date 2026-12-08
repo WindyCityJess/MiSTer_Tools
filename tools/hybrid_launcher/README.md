@@ -9,6 +9,6 @@ come with Danik's Hybrid Core Framework (`Hybrid_MiSTer/launcher/` in the collec
 | `danik_hybrid_cores.sh` | The current daemon, as installed in `games/dnk/` on the card. |
 | `danik_hybrid_launch.sh` | The Ion Fury set's launcher as it was on the card: the pattern every set's launcher in the collection follows. |
 
-Moved here from the root of the [MiSTer Boomer Shooter Collection](../../../README.md) on 2026-11-30.
+Moved here from the root of the [MiSTer Boomer Shooter Collection](../../../../README.md) on 2026-11-30.
 
 This project was developed with the assistance of AI.

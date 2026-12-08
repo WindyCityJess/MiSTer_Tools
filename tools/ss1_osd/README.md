@@ -1,7 +1,7 @@
 # ss1_osd: OSD defaults and autosave for the hybrid ports
 
 Two scripts that run on the MiSTer itself (the SS1), for the hybrid ports of the
-[MiSTer Boomer Shooter Collection](../../../README.md). They are personal to that setup, so they
+[MiSTer Boomer Shooter Collection](../../../../README.md). They are personal to that setup, so they
 are not in the Downloader database (no `files.txt` here): copy them to `/media/fat/Scripts/` by hand.
 
 | Script | What it does |

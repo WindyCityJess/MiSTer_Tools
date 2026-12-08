@@ -10,6 +10,6 @@ leaves this folder alone).
 | `Gamepad_Mapping.py` | `Gamepad_Mapping.xlsx` | The button map of every hybrid game, the OSD "Define Buttons" order of each core, and the proposed consistent layout across games. |
 
 Run with `py -3.14 <script> <output.xlsx>` (openpyxl). Moved here from the root of the
-[MiSTer Boomer Shooter Collection](../../../README.md) on 2026-11-30.
+[MiSTer Boomer Shooter Collection](../../../../README.md) on 2026-11-30.
 
 This project was developed with the assistance of AI.

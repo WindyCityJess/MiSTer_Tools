@@ -49,7 +49,8 @@ CERTS = [os.environ.get('SSL_CERT_FILE', ''), BASE + '/Scripts/.config/downloade
 # Update All rewrites the filter line of these databases on every run, so a block there would not stick.
 UA_OWNED_FILTER_DBS = {'coin-opcollection/distribution-misterfpga', 'ranny-snice/ranny-snice-wallpapers'}
 TERM_RE = re.compile(r'^[a-z0-9]+[-_a-z0-9.]*$')
-BACKTITLE = 'Update All - Check First'
+VERSION = '1.2.3'
+BACKTITLE = 'Update All - Check First %s' % VERSION
 CATEGORY_ORDER = ['Console', 'Computer', 'Arcade', 'Other', 'Utility', 'Scripts']
 CORE_FOLDERS = {'_console': 'Console', '_computer': 'Computer', '_arcade': 'Arcade',
                 '_other': 'Other', '_utility': 'Utility'}
@@ -347,12 +348,15 @@ def analyze(progress=print):
     progress('Checking %d databases...' % len(dbs))
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         futs = {ex.submit(fetch_db, db, ctx): db for db in dbs}
-        for fut in concurrent.futures.as_completed(futs):
+        # a dot under "Checking ..." for every database checked, so the screen shows it is working (1.2.2)
+        for done, fut in enumerate(concurrent.futures.as_completed(futs), 1):
             db = futs[fut]
             try:
                 results[db['id']] = fut.result()
             except Exception as e:
                 errors.append('%s: %s' % (db['section'], e))
+            print('.' if done % 60 else '.\n', end='', flush=True)
+        print(' %d of %d' % (len(dbs) - len(errors), len(dbs)), flush=True)
 
     updates, auto_new, unblockable, core_additions = [], [], [], []
     installed_stems = {core_stem(p) for s in store.values() for p in s.get('files', {})
@@ -623,7 +627,11 @@ def release_deferred():
 # ---------------------------------------------------------------- dialog UI
 
 def dlg(args):
-    r = subprocess.run(['dialog', '--backtitle', BACKTITLE] + args, stderr=subprocess.PIPE)
+    # Each menu is a dialog process of its own; on the MiSTer's console the one before stayed on the screen around a
+    # smaller one that followed (a choice menu, then its list again: "not redrawing cascading menus correctly"). The
+    # screen is cleared before every dialog and dialog clears its own when it ends (--clear). 1.2.1
+    os.write(1, b'\033[H\033[2J')
+    r = subprocess.run(['dialog', '--clear', '--backtitle', BACKTITLE] + args, stderr=subprocess.PIPE)
     return r.returncode, r.stderr.decode('utf-8', 'replace').strip()
 
 
@@ -886,6 +894,7 @@ def confirm_and_apply(a):
 
 def run_ui():
     os.system('clear')
+    print('%s\n' % BACKTITLE, flush=True)
     # Items deferred last time are still filtered if Update All was interrupted (or rebooted)
     # before the launcher could release them: release them first so they are offered again.
     if load_deferred():
@@ -966,6 +975,7 @@ def run_ui():
 
 
 def report():
+    print(BACKTITLE)
     pending = load_deferred()
     if pending:
         print('NOTE: %d deferred term(s) are still in the filter (released at the next interactive run): %s'
